@@ -9,18 +9,63 @@
   <meta name="keywords" content="sites profissionais, suporte de PC, NFC, cartão digital, Caxias RJ, JG INFO" />
   <title>JG INFO | Sites, Suporte de PC e Soluções NFC — Caxias RJ</title>
 
-  <!-- ============================================================
-       SEGURANÇA
-       1) CSP (Content-Security-Policy): lista de permissões do navegador.
-          Só carrega scripts/estilos/fontes/imagens das origens abaixo;
-          qualquer outra coisa injetada por um invasor é bloqueada.
-          Obs.: 'unsafe-inline' é necessário SÓ por causa do portfólio demo
-          (usa onclick="..." e style="..." inline). Veja GUIA-SEGURANCA.md.
-       2) Referrer: ao clicar num link externo, envia só o domínio (não a URL completa).
-       ============================================================ -->
-  <meta http-equiv="Content-Security-Policy"
-    content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'" />
+  <!-- =================================================================
+       SEGURANÇA — Meta tags de proteção (Headers HTTP simulados via HTML)
+       Cada tag abaixo protege contra um tipo diferente de ataque.
+       Para aprender mais: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers
+       ================================================================= -->
+
+  <!-- 1. CSP (Content Security Policy) — A proteção MAIS IMPORTANTE do site.
+       Define de onde o navegador pode carregar recursos (scripts, imagens, fonts, etc).
+       Se um hacker tentar injetar um script malicioso, o navegador BLOQUEIA.
+       
+       O que cada parte faz:
+       - default-src 'self'       → Só carrega recursos do próprio site
+       - script-src 'self' 'unsafe-inline' → Scripts só do site (unsafe-inline necessário para portfolio.js)
+       - style-src 'self' 'unsafe-inline' fonts.googleapis.com → CSS do site + Google Fonts
+       - font-src fonts.gstatic.com        → Fontes só do Google Fonts
+       - img-src 'self' data:              → Imagens só do próprio site + data URIs
+       - connect-src 'self'                → Requisições AJAX só para o próprio site
+       - frame-ancestors 'none'            → NINGUÉM pode colocar seu site dentro de um iframe
+       - form-action 'self' wa.me          → Forms só podem enviar dados para o site ou WhatsApp
+       - base-uri 'self'                   → Protege contra ataques de redirecionamento de base URL
+  -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self';
+                 script-src 'self' 'unsafe-inline';
+                 style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
+                 font-src https://fonts.gstatic.com;
+                 img-src 'self' data:;
+                 connect-src 'self';
+                 frame-ancestors 'none';
+                 form-action 'self' https://wa.me;
+                 base-uri 'self';" />
+
+  <!-- 2. X-Content-Type-Options — Impede o navegador de "adivinhar" o tipo de arquivo.
+       Sem isso, um hacker poderia enviar um arquivo .txt disfarçado de .js e o navegador
+       executaria como JavaScript. Com 'nosniff', ele SEMPRE respeita o Content-Type real. -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+
+  <!-- 3. X-Frame-Options — Impede que outros sites coloquem seu site dentro de um iframe.
+       Protege contra "Clickjacking": quando um hacker coloca seu site INVISÍVEL por cima
+       de outro, e o usuário clica achando que está clicando no site do hacker.
+       'DENY' = ninguém pode colocar seu site em iframe, NUNCA. -->
+  <meta http-equiv="X-Frame-Options" content="DENY" />
+
+  <!-- 4. Referrer-Policy — Controla quais informações do seu site são enviadas quando
+       o usuário clica em um link externo. 'strict-origin-when-cross-origin' envia apenas
+       a origem (joaoogui.github.io) para sites externos, nunca a URL completa.
+       Protege a privacidade dos seus visitantes. -->
   <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+  <!-- 5. Permissions-Policy — Desativa funcionalidades perigosas do navegador.
+       Mesmo que um hacker consiga injetar código, ele NÃO poderá:
+       - Usar a câmera do visitante (camera)
+       - Usar o microfone (microphone)
+       - Rastrear a localização GPS (geolocation)
+       - Ler dados de pagamento (payment)
+       - Usar USB/Bluetooth/sensores do dispositivo -->
+  <meta http-equiv="Permissions-Policy"
+    content="camera=(), microphone=(), geolocation=(), payment=(), usb=(), bluetooth=(), magnetometer=(), gyroscope=(), accelerometer=()" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -572,7 +617,8 @@
     <!-- Copyright bar -->
     <div class="footer__copy">
       <div class="container">
-        <p>© <span id="year"></span> JG INFO — Todos os direitos reservados. Feito com ❤️ em Caxias — RJ.</p>
+        <p>© <span id="year"></span>Copyright (c) 2026 JG INFO. Todos os direitos reservados. Feito com ❤️ em Caxias —
+          RJ.</p>
         <p class="footer__copy-sub">Sites • Suporte de PC • Soluções NFC</p>
       </div>
     </div>
@@ -589,6 +635,7 @@
   </a>
 
   <!-- Scripts -->
+  <script src="js/security.js"></script> <!-- ⚠️ SEGURANÇA: deve ser o PRIMEIRO script -->
   <script src="js/portfolio.js"></script>
   <script src="js/main.js"></script>
 </body>
