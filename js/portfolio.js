@@ -37,7 +37,29 @@
    */
   function lockFrameScroll() {
     var fc = document.getElementById('frame-content');
-    if (fc) fc.style.overflowY = 'hidden';
+    if (!fc) return;
+
+    /* Posiciona todo modal/carrinho aberto EXATAMENTE na parte do demo que o
+       visitante está vendo (scrollTop → altura visível). Sem isso o modal
+       abria no topo/fim da página inteira do demo e parecia "sumir". */
+    var top = fc.scrollTop;
+    var h   = fc.clientHeight;
+    fc.querySelectorAll('[id$="-booking"], [id$="-cart-modal"]').forEach(function (el) {
+      if (el.style.display !== 'none') {
+        el.style.top       = top + 'px';
+        el.style.bottom    = 'auto';
+        el.style.height    = h + 'px';
+        el.style.minHeight = '0';
+      }
+    });
+
+    fc.style.overflowY = 'hidden';
+  }
+
+  /** Coloca um aviso (toast) no topo da área visível do demo. */
+  function placeFrameToast(el) {
+    var fc = document.getElementById('frame-content');
+    if (fc && el) el.style.top = (fc.scrollTop + 12) + 'px';
   }
 
   /**
@@ -432,8 +454,8 @@
 
           <!-- MODAL DO CARRINHO (position:absolute → contido no frame) -->
           <div id="bakery-cart-modal"
-               style="display:none;position:absolute;inset:0;background:rgba(0,0,0,0.5);z-index:50;align-items:flex-end;justify-content:center;min-height:580px;">
-            <div style="background:#fff;border-radius:16px 16px 0 0;width:100%;max-width:500px;padding:20px;position:relative;max-height:65%;overflow-y:auto;border:1px solid #f0e8d0;border-bottom:none;">
+               style="display:none;position:absolute;inset:0;background:rgba(0,0,0,0.5);z-index:50;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;min-height:580px;">
+            <div style="background:#fff;border-radius:16px;width:100%;max-width:500px;padding:20px;position:relative;max-height:90%;overflow-y:auto;border:1px solid #f0e8d0;">
 
               <!-- BOTÃO FECHAR (X) -->
               <button onclick="bakeryHideCart()"
@@ -502,6 +524,7 @@
           if (toast) {
             toast.textContent = '✓ ' + name + ' adicionado!';
             toast.style.display = 'block';
+            placeFrameToast(toast); // mostra o aviso na parte visível do demo
             setTimeout(function () { toast.style.display = 'none'; }, 2000);
           }
         }
@@ -967,8 +990,8 @@
 
           <!-- MODAL DO CARRINHO (slide de baixo para cima) -->
           <div id="store-cart-modal"
-               style="display:none;position:absolute;inset:0;background:rgba(0,0,0,0.85);z-index:50;align-items:flex-end;justify-content:center;min-height:580px;">
-            <div style="background:#111;border-radius:16px 16px 0 0;width:100%;max-width:500px;padding:20px;position:relative;max-height:65%;overflow-y:auto;border:1px solid #222;border-bottom:none;">
+               style="display:none;position:absolute;inset:0;background:rgba(0,0,0,0.85);z-index:50;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;min-height:580px;">
+            <div style="background:#111;border-radius:16px;width:100%;max-width:500px;padding:20px;position:relative;max-height:90%;overflow-y:auto;border:1px solid #222;">
 
               <!-- BOTÃO FECHAR (X) -->
               <button onclick="storeHideCart()"
@@ -1034,6 +1057,7 @@
           if (toast) {
             toast.textContent = '✓ ' + name + ' no carrinho!';
             toast.style.display = 'block';
+            placeFrameToast(toast); // mostra o aviso na parte visível do demo
             setTimeout(function () { toast.style.display = 'none'; }, 2000);
           }
         }
@@ -1110,6 +1134,7 @@
      ========================================================================= */
   window.lockFrameScroll   = lockFrameScroll;
   window.unlockFrameScroll = unlockFrameScroll;
+  window.placeFrameToast   = placeFrameToast;
 
   /* =========================================================================
      RENDERIZADOR DO PREVIEW
