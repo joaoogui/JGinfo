@@ -776,8 +776,13 @@
 }
 
 .portfolio__frame-content {
-  min-height: 580px;
+  /* Altura fixa: o demo rola POR DENTRO da moldura (como um navegador).
+     Isso mantém modais e carrinho sempre visíveis na área que o visitante vê. */
+  height: clamp(440px, 70vh, 720px);
+  min-height: 0;
+  overflow-x: hidden;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
   /* Estilo da scrollbar dentro do frame */
   scrollbar-width: thin;
   scrollbar-color: rgba(0,102,255,0.4) transparent;
@@ -1003,7 +1008,24 @@
   }
   .portfolio__filters::-webkit-scrollbar { display: none; }
 
-  .portfolio__frame-content { min-height: 450px; }
+  /* Celular: adapta os demos (que usam estilos inline) para não estourar a largura */
+  #frame-content nav {
+    flex-wrap: wrap !important;
+    row-gap: 8px !important;
+    padding: 10px 14px !important;
+  }
+  #frame-content nav > div {
+    white-space: normal !important;
+    flex-wrap: wrap;
+    min-width: 0;
+  }
+  #frame-content [style*="grid-template-columns:1fr 1fr"] {
+    grid-template-columns: 1fr !important;
+  }
+  #frame-content [style*="padding:24px"] { padding: 16px !important; }
+  #frame-content [style*="padding:36px 24px"],
+  #frame-content [style*="padding:28px 24px"] { padding-left: 16px !important; padding-right: 16px !important; }
+  #frame-content img { max-width: 100%; }
 
   /* Footer */
   .footer__inner { grid-template-columns: 1fr; gap: var(--space-8); }
