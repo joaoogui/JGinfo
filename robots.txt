@@ -1,0 +1,26 @@
+# ==========================================================================
+# JG INFO — robots.txt
+# Controla quais partes do site os robôs de busca (Google, Bing) podem acessar.
+#
+# POR QUE ISSO É SEGURANÇA?
+# Sem este arquivo, robôs podem indexar TUDO — incluindo arquivos JS,
+# assets internos, e qualquer pasta que você não quer que apareça no Google.
+#
+# COMO FUNCIONA:
+# - User-agent: * → Regra para TODOS os robôs
+# - Allow: /      → Permite acessar a página principal (para SEO)
+# - Disallow: /js/ → Bloqueia indexação dos arquivos JavaScript
+# - Disallow: /assets/ → Bloqueia indexação das imagens/logos internas
+#
+# ⚠️ IMPORTANTE: robots.txt é um "pedido educado", não uma ordem.
+# Robôs maliciosos ignoram. Mas os grandes (Google, Bing) respeitam.
+# ==========================================================================
+
+User-agent: *
+Allow: /
+Disallow: /js/
+Disallow: /assets/
+Disallow: /css/
+
+# Sitemap (descomente e atualize quando tiver um domínio real):
+# Sitemap: https://www.jginfo.com.br/sitemap.xml

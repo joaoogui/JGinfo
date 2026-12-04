@@ -1,0 +1,19 @@
+# ==========================================================================
+# JG INFO — security.txt
+# Arquivo padrão da indústria (RFC 9116) que informa pesquisadores de
+# segurança como reportar vulnerabilidades encontradas no seu site.
+#
+# POR QUE ISSO IMPORTA?
+# Se um "hacker do bem" (pesquisador de segurança) encontrar uma falha,
+# ele precisa saber COMO te avisar. Sem este arquivo, ele pode não
+# reportar — ou pior, pode publicar a falha em fóruns.
+#
+# O arquivo fica em /.well-known/security.txt (padrão) e também na raiz.
+# ==========================================================================
+
+Contact: https://wa.me/5521980256650
+Contact: mailto:contato@jginfo.com.br
+Preferred-Languages: pt-BR, en
+Canonical: https://joaoogui.github.io/JGinfo/security.txt
+Policy: https://joaoogui.github.io/JGinfo/
+Expires: 2027-12-31T23:59:00.000Z
