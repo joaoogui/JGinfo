@@ -43,12 +43,12 @@
        visitante está vendo (scrollTop → altura visível). Sem isso o modal
        abria no topo/fim da página inteira do demo e parecia "sumir". */
     var top = fc.scrollTop;
-    var h   = fc.clientHeight;
+    var h = fc.clientHeight;
     fc.querySelectorAll('[id$="-booking"], [id$="-cart-modal"]').forEach(function (el) {
       if (el.style.display !== 'none') {
-        el.style.top       = top + 'px';
-        el.style.bottom    = 'auto';
-        el.style.height    = h + 'px';
+        el.style.top = top + 'px';
+        el.style.bottom = 'auto';
+        el.style.height = h + 'px';
         el.style.minHeight = '0';
       }
     });
@@ -132,8 +132,8 @@
 
             <!-- GALERIA MOCKUP (emojis representando fotos) -->
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:4px;">
-              ${['✂️','💈','🪒'].map((e, i) => `
-                <div style="background:${['#1a1203','#141004','#1a0d00'][i]};aspect-ratio:1.2;display:flex;align-items:center;justify-content:center;font-size:2.5rem;border:1px solid #222;cursor:pointer;transition:opacity 0.2s;"
+              ${['✂️', '💈', '🪒'].map((e, i) => `
+                <div style="background:${['#1a1203', '#141004', '#1a0d00'][i]};aspect-ratio:1.2;display:flex;align-items:center;justify-content:center;font-size:2.5rem;border:1px solid #222;cursor:pointer;transition:opacity 0.2s;"
                      onmouseover="this.style.opacity='0.75';" onmouseout="this.style.opacity='1';">${e}</div>
               `).join('')}
             </div>
@@ -143,13 +143,13 @@
               <h2 style="font-size:0.9rem;font-weight:800;margin:0 0 14px;color:#C8A96E;letter-spacing:0.06em;text-transform:uppercase;">Serviços & Preços</h2>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
                 ${[
-                  {name:'Corte Masculino',    price:'R$ 35', dur:'30min', val:'35'},
-                  {name:'Barba Completa',      price:'R$ 30', dur:'25min', val:'30'},
-                  {name:'Corte + Barba',       price:'R$ 60', dur:'50min', val:'60'},
-                  {name:'Pézinho/Degradê',     price:'R$ 25', dur:'20min', val:'25'},
-                  {name:'Luzes/Descoloração',  price:'R$ 80', dur:'90min', val:'80'},
-                  {name:'Hidratação Capilar',  price:'R$ 45', dur:'40min', val:'45'},
-                ].map(s => `
+          { name: 'Corte Masculino', price: 'R$ 35', dur: '30min', val: '35' },
+          { name: 'Barba Completa', price: 'R$ 30', dur: '25min', val: '30' },
+          { name: 'Corte + Barba', price: 'R$ 60', dur: '50min', val: '60' },
+          { name: 'Pézinho/Degradê', price: 'R$ 25', dur: '20min', val: '25' },
+          { name: 'Luzes/Descoloração', price: 'R$ 80', dur: '90min', val: '80' },
+          { name: 'Hidratação Capilar', price: 'R$ 45', dur: '40min', val: '45' },
+        ].map(s => `
                   <!-- Clicar no serviço abre o modal JÁ com esse serviço selecionado -->
                   <div onclick="barberSelectService('${s.name}','${s.price}','${s.val}')"
                        style="background:#111;border:1px solid #222;border-radius:10px;padding:12px;cursor:pointer;transition:all 0.2s;display:flex;justify-content:space-between;align-items:center;gap:8px;"
@@ -167,7 +167,7 @@
               <!-- EQUIPE -->
               <h2 style="font-size:0.9rem;font-weight:800;margin:20px 0 14px;color:#C8A96E;letter-spacing:0.06em;text-transform:uppercase;">Nossa Equipe</h2>
               <div style="display:flex;gap:10px;">
-                ${[{e:'👨‍💈',n:'Marcos',esp:'Especialista em Degradê'},{e:'✂️',n:'Felipe',esp:'Mestre da Barba'},{e:'💈',n:'Diego',esp:'Corte Clássico'}].map(b => `
+                ${[{ e: '👨‍💈', n: 'Marcos', esp: 'Especialista em Degradê' }, { e: '✂️', n: 'Felipe', esp: 'Mestre da Barba' }, { e: '💈', n: 'Diego', esp: 'Corte Clássico' }].map(b => `
                   <div style="flex:1;background:#111;border:1px solid #222;border-radius:10px;padding:12px;text-align:center;cursor:pointer;transition:all 0.2s;"
                        onmouseover="this.style.borderColor='#C8A96E';this.style.background='#1a1500';"
                        onmouseout="this.style.borderColor='#222';this.style.background='#111';">
@@ -223,10 +223,10 @@
               <div style="margin-bottom:16px;">
                 <label style="font-size:0.7rem;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:8px;font-weight:600;">2 · Profissional</label>
                 <div style="display:flex;gap:8px;">
-                  ${[{e:'👨‍💈',n:'Marcos'},{e:'✂️',n:'Felipe'},{e:'💈',n:'Diego'}].map((b,i) => `
+                  ${[{ e: '👨‍💈', n: 'Marcos' }, { e: '✂️', n: 'Felipe' }, { e: '💈', n: 'Diego' }].map((b, i) => `
                     <div class="barber-pro-btn"
                          onclick="barberSelectPro(this,'${b.n}')"
-                         style="flex:1;background:${i===0?'#1a1500':'#1a1a1a'};border:1px solid ${i===0?'#C8A96E':'#333'};border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;transition:all 0.2s;">
+                         style="flex:1;background:${i === 0 ? '#1a1500' : '#1a1a1a'};border:1px solid ${i === 0 ? '#C8A96E' : '#333'};border-radius:8px;padding:10px 6px;text-align:center;cursor:pointer;transition:all 0.2s;">
                       <div style="font-size:1.3rem;margin-bottom:4px;">${b.e}</div>
                       <div style="font-size:0.78rem;font-weight:600;">${b.n}</div>
                     </div>
@@ -244,17 +244,17 @@
               <div style="margin-bottom:20px;">
                 <label style="font-size:0.7rem;color:#666;text-transform:uppercase;letter-spacing:0.1em;display:block;margin-bottom:8px;font-weight:600;">4 · Horário</label>
                 <div style="display:flex;flex-wrap:wrap;gap:7px;">
-                  ${['09:00','09:30','10:00','10:30','11:00 (Ocupado)','11:30','14:00','14:30','15:00','15:30','16:00','16:30'].map((t, i) => {
-                    const isOccupied = t.includes('Ocupado');
-                    const time = t.replace(' (Ocupado)', '');
-                    return isOccupied
-                      ? `<button disabled title="Horário indisponível"
+                  ${['09:00', '09:30', '10:00', '10:30', '11:00 (Ocupado)', '11:30', '14:00', '14:30', '15:00', '15:30', '16:00', '16:30'].map((t, i) => {
+          const isOccupied = t.includes('Ocupado');
+          const time = t.replace(' (Ocupado)', '');
+          return isOccupied
+            ? `<button disabled title="Horário indisponível"
                               style="background:#1a1a1a;color:#333;border:1px solid #1a1a1a;border-radius:6px;padding:7px 10px;font-size:0.76rem;cursor:not-allowed;opacity:0.4;text-decoration:line-through;">${t}</button>`
-                      : `<button onclick="barberSelectTime(this,'${time}')"
-                              style="background:${i===0?'#C8A96E':'#1a1a1a'};color:${i===0?'#000':'#F9FAFB'};border:1px solid ${i===0?'#C8A96E':'#333'};border-radius:6px;padding:7px 10px;font-size:0.76rem;cursor:pointer;transition:all 0.2s;"
+            : `<button onclick="barberSelectTime(this,'${time}')"
+                              style="background:${i === 0 ? '#C8A96E' : '#1a1a1a'};color:${i === 0 ? '#000' : '#F9FAFB'};border:1px solid ${i === 0 ? '#C8A96E' : '#333'};border-radius:6px;padding:7px 10px;font-size:0.76rem;cursor:pointer;transition:all 0.2s;"
                               onmouseover="if(this.style.background!='rgb(200, 169, 110)'){this.style.background='#252525';}"
                               onmouseout="if(this.style.background!='rgb(200, 169, 110)'){this.style.background='#1a1a1a';}">${time}</button>`;
-                  }).join('')}
+        }).join('')}
                 </div>
               </div>
 
@@ -392,7 +392,7 @@
               <div style="font-size:2.2rem;margin-bottom:8px;">🥐</div>
               <h1 style="font-size:clamp(1.3rem,3vw,1.7rem);font-weight:900;margin:0 0 8px;">Feito com amor, <span style="color:#D4870A;">entregue fresquinho.</span></h1>
               <p style="color:#777;margin-bottom:14px;font-size:0.88rem;">Pães artesanais, bolos e salgados todos os dias.</p>
-              <a href="https://wa.me/5521980256650?text=Olá!%20Quero%20fazer%20um%20pedido%20na%20padaria."
+              <a href="https://wa.me/5521959064114?text=Olá!%20Quero%20fazer%20um%20pedido%20na%20padaria."
                  style="background:#D4870A;color:#fff;padding:10px 24px;border-radius:30px;font-weight:700;text-decoration:none;display:inline-block;font-size:0.88rem;transition:all 0.2s;">
                 💬 Encomendar pelo Zap
               </a>
@@ -400,10 +400,10 @@
 
             <!-- TABS DE CATEGORIAS — interativas, alteram estilo ao clicar -->
             <div style="padding:14px 24px 0;display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid #f0e8d0;">
-              ${['🥐 Pães','🎂 Bolos','🥙 Salgados','☕ Bebidas'].map((cat, i) => `
+              ${['🥐 Pães', '🎂 Bolos', '🥙 Salgados', '☕ Bebidas'].map((cat, i) => `
                 <button onclick="bakerySetCategory(this)"
                         class="bakery-cat-btn"
-                        style="background:${i===0?'#D4870A':'#FFF3D0'};color:${i===0?'#fff':'#8B4513'};border:none;padding:8px 18px;border-radius:30px;font-weight:600;cursor:pointer;white-space:nowrap;font-size:0.82rem;transition:all 0.2s;margin-bottom:14px;"
+                        style="background:${i === 0 ? '#D4870A' : '#FFF3D0'};color:${i === 0 ? '#fff' : '#8B4513'};border:none;padding:8px 18px;border-radius:30px;font-weight:600;cursor:pointer;white-space:nowrap;font-size:0.82rem;transition:all 0.2s;margin-bottom:14px;"
                         onmouseover="if(this.style.background!='rgb(212, 135, 10)'){this.style.background='#FFE5A0';}"
                         onmouseout="if(this.style.background!='rgb(212, 135, 10)'){this.style.background='#FFF3D0';}">${cat}</button>
               `).join('')}
@@ -413,13 +413,13 @@
             <div style="padding:16px 24px 24px;">
               <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;">
                 ${[
-                  {emoji:'🥐',name:'Croissant Folhado',  desc:'Manteiga francesa',    price:8},
-                  {emoji:'🍞',name:'Pão de Forma',        desc:'Fatias 500g',          price:14},
-                  {emoji:'🥖',name:'Baguete Artesanal',   desc:'Recém saída do forno', price:10},
-                  {emoji:'🧁',name:'Cupcake de Morango',  desc:'Cobertura cremosa',    price:9},
-                  {emoji:'🥨',name:'Pão de Queijo',       desc:'Dúzia — tamanho família', price:22},
-                  {emoji:'🫓',name:'Broa de Milho',       desc:'Receita tradicional',  price:12},
-                ].map(p => `
+          { emoji: '🥐', name: 'Croissant Folhado', desc: 'Manteiga francesa', price: 8 },
+          { emoji: '🍞', name: 'Pão de Forma', desc: 'Fatias 500g', price: 14 },
+          { emoji: '🥖', name: 'Baguete Artesanal', desc: 'Recém saída do forno', price: 10 },
+          { emoji: '🧁', name: 'Cupcake de Morango', desc: 'Cobertura cremosa', price: 9 },
+          { emoji: '🥨', name: 'Pão de Queijo', desc: 'Dúzia — tamanho família', price: 22 },
+          { emoji: '🫓', name: 'Broa de Milho', desc: 'Receita tradicional', price: 12 },
+        ].map(p => `
                   <!-- Cada produto tem hover e botão "+Adicionar" com função de carrinho -->
                   <div style="background:#fff;border:1px solid #f0e8d0;border-radius:12px;overflow:hidden;transition:all 0.2s;"
                        onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,0.1)';this.style.transform='translateY(-2px)';"
@@ -446,7 +446,7 @@
                 <div style="font-size:1.5rem;margin-bottom:8px;">🎂</div>
                 <h3 style="font-size:1rem;font-weight:800;color:#1a1200;margin:0 0 6px;">Encomende seu bolo especial!</h3>
                 <p style="color:#777;font-size:0.82rem;margin-bottom:12px;">Bolos personalizados para festas e aniversários. Consulte sabores e preços.</p>
-                <a href="https://wa.me/5521980256650?text=Olá!%20Quero%20encomendar%20um%20bolo."
+                <a href="https://wa.me/5521959064114?text=Olá!%20Quero%20encomendar%20um%20bolo."
                    style="background:#25D366;color:#fff;padding:9px 22px;border-radius:30px;font-weight:700;text-decoration:none;font-size:0.85rem;display:inline-block;">💬 Encomendar pelo WhatsApp</a>
               </div>
             </div>
@@ -472,7 +472,7 @@
                 <span style="font-weight:700;color:#1a1200;">Total:</span>
                 <span id="bakery-total" style="font-size:1.2rem;font-weight:900;color:#D4870A;">R$ 0</span>
               </div>
-              <a href="https://wa.me/5521980256650?text=Olá!%20Quero%20finalizar%20meu%20pedido."
+              <a href="https://wa.me/5521959064114?text=Olá!%20Quero%20finalizar%20meu%20pedido."
                  style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:30px;font-weight:700;text-decoration:none;margin-top:14px;font-size:0.88rem;">
                 💬 Finalizar pedido pelo WhatsApp
               </a>
@@ -604,7 +604,7 @@
               <p style="color:#777;line-height:1.6;margin-bottom:20px;font-size:0.88rem;max-width:400px;">+15 anos de experiência em Direito Civil, Trabalhista e Previdenciário.</p>
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <button onclick="lawShowBooking()" style="background:#C5A028;color:#0A0A14;border:none;padding:11px 22px;border-radius:6px;font-weight:700;cursor:pointer;font-size:0.88rem;transition:all 0.2s;" onmouseover="this.style.background='#D4B030';" onmouseout="this.style.background='#C5A028';">Agendar Consulta</button>
-                <a href="https://wa.me/5521980256650" style="background:transparent;color:#C5A028;border:1px solid #C5A028;padding:11px 22px;border-radius:6px;font-weight:600;font-size:0.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">💬 WhatsApp</a>
+                <a href="https://wa.me/5521959064114" style="background:transparent;color:#C5A028;border:1px solid #C5A028;padding:11px 22px;border-radius:6px;font-weight:600;font-size:0.88rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px;">💬 WhatsApp</a>
               </div>
             </div>
 
@@ -613,13 +613,13 @@
               <h2 style="font-size:0.85rem;font-weight:800;color:#C5A028;margin:0 0 14px;letter-spacing:0.08em;text-transform:uppercase;">Áreas de Atuação</h2>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;">
                 ${[
-                  {icon:'👔',area:'Direito Trabalhista',   desc:'Demissões, horas extras, FGTS'},
-                  {icon:'🏠',area:'Direito Civil',          desc:'Contratos, cobranças, indenizações'},
-                  {icon:'📋',area:'Previdenciário',          desc:'Aposentadoria e benefícios INSS'},
-                  {icon:'👪',area:'Direito de Família',     desc:'Divórcio, pensão, guarda de filhos'},
-                  {icon:'🏢',area:'Direito Empresarial',   desc:'Constituição, contratos, litígios'},
-                  {icon:'🚗',area:'Acidentes de Trânsito',  desc:'Indenizações, seguros, sinistros'},
-                ].map(a => `
+          { icon: '👔', area: 'Direito Trabalhista', desc: 'Demissões, horas extras, FGTS' },
+          { icon: '🏠', area: 'Direito Civil', desc: 'Contratos, cobranças, indenizações' },
+          { icon: '📋', area: 'Previdenciário', desc: 'Aposentadoria e benefícios INSS' },
+          { icon: '👪', area: 'Direito de Família', desc: 'Divórcio, pensão, guarda de filhos' },
+          { icon: '🏢', area: 'Direito Empresarial', desc: 'Constituição, contratos, litígios' },
+          { icon: '🚗', area: 'Acidentes de Trânsito', desc: 'Indenizações, seguros, sinistros' },
+        ].map(a => `
                   <!-- Clicar na área abre o modal com esse campo pré-selecionado -->
                   <div onclick="lawShowBookingWithArea('${a.area}')"
                        style="background:#111;border:1px solid rgba(197,160,40,0.12);border-radius:10px;padding:14px;cursor:pointer;transition:all 0.2s;"
@@ -636,9 +636,9 @@
               <h2 style="font-size:0.85rem;font-weight:800;color:#C5A028;margin:20px 0 14px;letter-spacing:0.08em;text-transform:uppercase;">Clientes Satisfeitos</h2>
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
                 ${[
-                  {t:'"Consegui minha aposentadoria em tempo recorde. Profissionalismo exemplar!"',n:'Maria S.',s:'⭐⭐⭐⭐⭐'},
-                  {t:'"Resolveu minha demissão indevida e recuperei meus direitos. Recomendo!"',n:'Carlos M.',s:'⭐⭐⭐⭐⭐'},
-                ].map(d => `
+          { t: '"Consegui minha aposentadoria em tempo recorde. Profissionalismo exemplar!"', n: 'Maria S.', s: '⭐⭐⭐⭐⭐' },
+          { t: '"Resolveu minha demissão indevida e recuperei meus direitos. Recomendo!"', n: 'Carlos M.', s: '⭐⭐⭐⭐⭐' },
+        ].map(d => `
                   <div style="background:#0D0D1A;border:1px solid rgba(255,255,255,0.06);border-radius:10px;padding:14px;">
                     <p style="font-size:0.76rem;color:#777;line-height:1.5;margin:0 0 8px;font-style:italic;">${d.t}</p>
                     <div style="font-size:0.7rem;color:#444;">${d.s} — <strong style="color:#666;">${d.n}</strong></div>
@@ -792,13 +792,13 @@
               <h2 style="font-size:0.85rem;font-weight:800;color:#9B4E8A;margin:0 0 14px;letter-spacing:0.08em;text-transform:uppercase;">Nossos Tratamentos</h2>
               <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;">
                 ${[
-                  {emoji:'💆',name:'Limpeza de Pele',     price:'R$ 120', dur:'60 min', stars:'★★★★★'},
-                  {emoji:'💉',name:'Botox/Preenchimento',  price:'Consultar', dur:'45 min', stars:'★★★★★'},
-                  {emoji:'🌊',name:'Hidratação Facial',    price:'R$ 90',  dur:'50 min', stars:'★★★★'},
-                  {emoji:'⚡',name:'Depilação a Laser',    price:'A partir R$ 80', dur:'30 min', stars:'★★★★★'},
-                  {emoji:'💅',name:'Design Sobrancelha',   price:'R$ 45',  dur:'30 min', stars:'★★★★'},
-                  {emoji:'🧴',name:'Microagulhamento',     price:'R$ 200', dur:'90 min', stars:'★★★★★'},
-                ].map(t => `
+          { emoji: '💆', name: 'Limpeza de Pele', price: 'R$ 120', dur: '60 min', stars: '★★★★★' },
+          { emoji: '💉', name: 'Botox/Preenchimento', price: 'Consultar', dur: '45 min', stars: '★★★★★' },
+          { emoji: '🌊', name: 'Hidratação Facial', price: 'R$ 90', dur: '50 min', stars: '★★★★' },
+          { emoji: '⚡', name: 'Depilação a Laser', price: 'A partir R$ 80', dur: '30 min', stars: '★★★★★' },
+          { emoji: '💅', name: 'Design Sobrancelha', price: 'R$ 45', dur: '30 min', stars: '★★★★' },
+          { emoji: '🧴', name: 'Microagulhamento', price: 'R$ 200', dur: '90 min', stars: '★★★★★' },
+        ].map(t => `
                   <!-- Clique pré-seleciona tratamento → clinicShowBookingWith() -->
                   <div onclick="clinicShowBookingWith('${t.name}')"
                        style="background:#fff;border:1px solid #f0e8e0;border-radius:12px;padding:14px;cursor:pointer;transition:all 0.2s;box-shadow:0 2px 4px rgba(0,0,0,0.04);"
@@ -944,10 +944,10 @@
 
             <!-- TABS DE CATEGORIA -->
             <div style="padding:12px 20px;display:flex;gap:7px;overflow-x:auto;border-bottom:1px solid #1a1a1a;">
-              ${['Todos','Eletrônicos','Moda','Casa','Esportes'].map((c, i) => `
+              ${['Todos', 'Eletrônicos', 'Moda', 'Casa', 'Esportes'].map((c, i) => `
                 <button onclick="storeSetCategory(this)"
                         class="store-cat-btn"
-                        style="background:${i===0?'#0066FF':'#1a1a1a'};color:${i===0?'#fff':'#777'};border:1px solid ${i===0?'#0066FF':'#333'};padding:6px 14px;border-radius:30px;font-size:0.76rem;cursor:pointer;white-space:nowrap;font-weight:${i===0?700:400};transition:all 0.2s;"
+                        style="background:${i === 0 ? '#0066FF' : '#1a1a1a'};color:${i === 0 ? '#fff' : '#777'};border:1px solid ${i === 0 ? '#0066FF' : '#333'};padding:6px 14px;border-radius:30px;font-size:0.76rem;cursor:pointer;white-space:nowrap;font-weight:${i === 0 ? 700 : 400};transition:all 0.2s;"
                         onmouseover="if(this.style.background!='rgb(0, 102, 255)'){this.style.background='#252525';}"
                         onmouseout="if(this.style.background!='rgb(0, 102, 255)'){this.style.background='#1a1a1a';}">${c}</button>
               `).join('')}
@@ -957,13 +957,13 @@
             <div style="padding:14px 20px 20px;">
               <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px;">
                 ${[
-                  {emoji:'📱', name:'Smartphone X12',    price:899,  old:1299, stars:5, badge:31},
-                  {emoji:'🎧', name:'Fone Bluetooth',    price:149,  old:229,  stars:4, badge:35},
-                  {emoji:'⌚', name:'Smartwatch Pro',    price:349,  old:599,  stars:5, badge:42},
-                  {emoji:'💻', name:'Notebook Ultra',    price:2499, old:3299, stars:5, badge:24},
-                  {emoji:'🖱️', name:'Mouse Gamer RGB',   price:89,   old:149,  stars:4, badge:40},
-                  {emoji:'⌨️', name:'Teclado Mecânico',  price:219,  old:349,  stars:5, badge:37},
-                ].map((p, i) => `
+          { emoji: '📱', name: 'Smartphone X12', price: 899, old: 1299, stars: 5, badge: 31 },
+          { emoji: '🎧', name: 'Fone Bluetooth', price: 149, old: 229, stars: 4, badge: 35 },
+          { emoji: '⌚', name: 'Smartwatch Pro', price: 349, old: 599, stars: 5, badge: 42 },
+          { emoji: '💻', name: 'Notebook Ultra', price: 2499, old: 3299, stars: 5, badge: 24 },
+          { emoji: '🖱️', name: 'Mouse Gamer RGB', price: 89, old: 149, stars: 4, badge: 40 },
+          { emoji: '⌨️', name: 'Teclado Mecânico', price: 219, old: 349, stars: 5, badge: 37 },
+        ].map((p, i) => `
                   <div style="background:#111;border:1px solid #1a1a1a;border-radius:12px;overflow:hidden;transition:all 0.2s;"
                        onmouseover="this.style.borderColor='#0066FF';this.style.transform='translateY(-2px)';"
                        onmouseout="this.style.borderColor='#1a1a1a';this.style.transform='translateY(0)';">
@@ -1008,7 +1008,7 @@
                 <span style="color:#888;font-size:0.88rem;">Total:</span>
                 <span id="store-total" style="font-size:1.2rem;font-weight:900;color:#0066FF;">R$ 0</span>
               </div>
-              <a href="https://wa.me/5521980256650?text=Olá!%20Quero%20finalizar%20minha%20compra."
+              <a href="https://wa.me/5521959064114?text=Olá!%20Quero%20finalizar%20minha%20compra."
                  style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:10px;font-weight:700;text-decoration:none;margin-top:12px;font-size:0.88rem;transition:all 0.2s;">
                 💬 Finalizar pelo WhatsApp
               </a>
@@ -1132,9 +1132,9 @@
      Os scripts dos nichos chamam essas funções como globals.
      Precisam estar em window.* para que os scripts injetados as encontrem.
      ========================================================================= */
-  window.lockFrameScroll   = lockFrameScroll;
+  window.lockFrameScroll = lockFrameScroll;
   window.unlockFrameScroll = unlockFrameScroll;
-  window.placeFrameToast   = placeFrameToast;
+  window.placeFrameToast = placeFrameToast;
 
   /* =========================================================================
      RENDERIZADOR DO PREVIEW
@@ -1172,7 +1172,7 @@
     frameContent.innerHTML = data.html;
 
     // 4. Reexpor os utilitários (garantia extra, caso algum script rode antes)
-    window.lockFrameScroll   = lockFrameScroll;
+    window.lockFrameScroll = lockFrameScroll;
     window.unlockFrameScroll = unlockFrameScroll;
 
     // 5. Injetar os scripts do nicho no body (rodam no escopo global da página)

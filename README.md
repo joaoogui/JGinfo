@@ -6,7 +6,7 @@ Site profissional, minimalista e de alta conversão da **JG INFO** — especiali
 - 📲 Soluções Digitais NFC
 
 📍 Caxias — Rio de Janeiro, RJ  
-📱 [WhatsApp: (21) 98025-6650](https://wa.me/5521980256650)  
+📱 [WhatsApp: (21) 95906-4114](https://wa.me/5521959064114)  
 📸 Instagram: [@jginfo.sites](https://instagram.com/jginfo.sites)
 
 ---
@@ -70,7 +70,7 @@ JGinfo/
 ## ⚡ Como Personalizar
 
 ### Alterar informações de contato
-Busque por `5521980256650` e `jginfo.sites` no `index.html` e substitua pelos dados reais.
+Busque por `5521959064114` e `jginfo.sites` no `index.html` e substitua pelos dados reais.
 
 ### Adicionar um novo nicho ao portfólio
 No arquivo `js/portfolio.js`, adicione uma nova entrada ao objeto `NICHES`:

@@ -11,7 +11,7 @@
 # O arquivo fica em /.well-known/security.txt (padrão) e também na raiz.
 # ==========================================================================
 
-Contact: https://wa.me/5521980256650
+Contact: https://wa.me/5521959064114
 Contact: mailto:contato@jginfo.com.br
 Preferred-Languages: pt-BR, en
 Canonical: https://joaoogui.github.io/JGinfo/security.txt

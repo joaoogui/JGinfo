@@ -259,7 +259,7 @@
   });
 
   /* Decodifica telefones protegidos.
-     No HTML: <span data-phone="5521980256650" data-phone-display="(21) 98025-6650"></span>
+     No HTML: <span data-phone="5521959064114" data-phone-display="(21) 95906-4114"></span>
   */
   document.querySelectorAll('[data-phone]').forEach(function (el) {
     var phone   = el.getAttribute('data-phone');
